@@ -4,7 +4,7 @@ from PIL import Image
 from pathlib import Path
 import torch
 import io
-from src.CNN_main import CNNModel  # import your model class
+from src.model import CNNModel
 
 app = FastAPI()
 
