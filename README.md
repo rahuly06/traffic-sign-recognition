@@ -21,7 +21,7 @@ Open [the API documentation](http://127.0.0.1:8000/docs) and use **POST /predict
 
 1. [Prepare GTSRB](notebooks/data_processing.ipynb). Training images use class folders numbered 0 through 42. The flat test folder uses labels from `Test.csv`.
 2. [Inspect the loader](notebooks/datasetandloader.ipynb). The training folder order determines the model’s output indices. Preserve the mapping in [app.py](app.py) when changing checkpoints.
-3. [Review evaluation](notebooks/eval_visualization.ipynb) and compare with the [YOLO experiment](notebooks/YOLO.ipynb). The detection notebooks require additional tooling beyond the API requirements.
+3. [Review evaluation](notebooks/eval_visualization.ipynb) and compare with the [YOLO experiment](notebooks/YOLO.ipynb). The detection notebooks require additional tooling beyond the API requirements. The [training script](src/CNN_main.py) also uses local dataset paths that need editing. The [shared CNN](src/model.py) can be imported without loading the training data.
 
 ## References
 - [GTSRB dataset on Kaggle](https://www.kaggle.com/datasets/meowmeowmeowmeowmeow/gtsrb-german-traffic-sign)  
