@@ -1,29 +1,27 @@
-# Traffic Sign Recognition using PyTorch
-A computer vision project for recognizing German traffic signs (GTSRB dataset) using a Convolutional Neural Network (CNN). This project demonstrates end-to-end training, evaluation, and visualization using PyTorch.
+# German traffic sign recognition
 
-## Dataset
-GTSRB (German Traffic Sign Recognition Benchmark). Training images are organized into subfolders for each class (0,1,...,42). Test images are provided in a flat folder, with labels in Test.csv.
+This project separates two tasks. YOLOv8 locates signs in a scene, and a PyTorch CNN assigns each crop to one of 43 GTSRB classes.
 
-## Key Concepts
-- **ImageFolder**: Automatically assigns labels based on subfolder names for training.  
-- **Custom Dataset**: Needed for test images stored in a flat folder with labels in CSV.  
-- **CNN Architecture**: Two convolutional layers, max pooling, followed by fully connected layers and dropout.
+**Reported result** — The CNN exceeded 99% test accuracy on cropped GTSRB signs. Full-video performance also depends on the detector finding each sign and producing a usable crop.
 
-## Results
-Achieved >99% test accuracy on the GTSRB dataset. High accuracy is expected due to clean, well-cropped traffic sign images.
+[Watch the processed video](video/output_with_cnn.mp4) · [Explore the combined pipeline](notebooks/YOLO_CNN.ipynb)
 
-## Combining YOLO and CNN
-YOLOv8 was used for object detection in images or video. The CNN model from the first part of the project was used to classify the detected traffic signs.
+## Classify a cropped sign
 
-## Output Video
-You can view the processed traffic sign recognition video below:
+From the repository root in a Python virtual environment, run
 
-<video width="640" height="480" controls>
-  <source src="video/output_with_cnn.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+```sh
+python -m pip install -r requirements.txt
+python -m uvicorn app:app --host 127.0.0.1
+```
 
-Alternatively, download and view: [output_with_cnn.mp4](video/output_with_cnn.mp4)
+Open [the API documentation](http://127.0.0.1:8000/docs) and use **POST /predict** to upload an image in the `file` field. The response includes `class_index` and `class_name`. This endpoint runs the CNN only. Use a single cropped sign rather than an entire road scene.
+
+## Revisit the experiments
+
+1. [Prepare GTSRB](notebooks/data_processing.ipynb). Training images use class folders numbered 0 through 42. The flat test folder uses labels from `Test.csv`.
+2. [Inspect the loader](notebooks/datasetandloader.ipynb). The training folder order determines the model’s output indices. Preserve the mapping in [app.py](app.py) when changing checkpoints.
+3. [Review evaluation](notebooks/eval_visualization.ipynb) and compare with the [YOLO experiment](notebooks/YOLO.ipynb). The detection notebooks require additional tooling beyond the API requirements.
 
 ## References
 - [GTSRB dataset on Kaggle](https://www.kaggle.com/datasets/meowmeowmeowmeowmeow/gtsrb-german-traffic-sign)  
