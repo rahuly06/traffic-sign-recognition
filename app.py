@@ -1,6 +1,7 @@
 # app for model
 from fastapi import FastAPI, File, UploadFile
 from PIL import Image
+from pathlib import Path
 import torch
 import io
 from src.CNN_main import CNNModel  # import your model class
@@ -9,7 +10,7 @@ app = FastAPI()
 
 # Load model and weights
 model = CNNModel(num_classes=43)  # define your model class
-state_dict = torch.load(r"models\traffic_sign_cnn.pth", map_location="cpu")
+state_dict = torch.load(Path(__file__).resolve().parent / "models" / "traffic_sign_cnn.pth", map_location="cpu")
 model.load_state_dict(state_dict)
 model.eval()
 
