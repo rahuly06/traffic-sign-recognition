@@ -2,3 +2,7 @@ data/
 *.log
 models/runs/
 video.runs/
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
